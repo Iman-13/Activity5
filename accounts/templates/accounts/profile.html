@@ -1,0 +1,92 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+<style>
+    .profile-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .info-value {
+        font-weight: 500;
+        color: #212529;
+        text-align: right;
+        word-break: break-word;
+        max-width: 60%;
+    }
+
+    .profile-name {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #212529;
+        text-align: center;
+    }
+
+    .profile-username {
+        color: #28a745;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="profile-card p-4">
+
+                <div class="text-center mb-4">
+                    {% if user.first_name or user.last_name %}
+                        <h5 class="profile-name mb-1">{{ user.first_name }} {{ user.last_name }}</h5>
+                        <p class="profile-username">@{{ user.username }}</p>
+                    {% else %}
+                        <h5 class="profile-name">{{ user.username }}</h5>
+                    {% endif %}
+                </div>
+
+                <hr class="my-3">
+
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ user.email|default:"-" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">First Name</span>
+                    <span class="info-value">{{ user.first_name|default:"-" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Last Name</span>
+                    <span class="info-value">{{ user.last_name|default:"-" }}</span>
+                </div>
+
+                <hr class="my-3">
+
+                <div class="d-grid gap-2">
+                    <a href="{% url 'edit_profile' %}" class="btn btn-outline-success">Edit Profile</a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

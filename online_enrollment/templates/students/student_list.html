@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+
+    <!-- Back to Dashboard -->
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'dashboard' %}" style="padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; text-decoration: none; color: #333; font-size: 14px;">&larr; Back to Dashboard</a>
+    </div>
+
+    <!-- Add/Edit Student Form -->
+    {% if form %}
+    <div style="max-width: 500px; margin: 0 auto 30px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h2 style="text-align: center; margin-bottom: 20px;">
+            {% if student %}Edit Student - {{ student.first_name }} {{ student.last_name }}{% else %}Add Student{% endif %}
+        </h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                <button type="submit" style="padding: 8px 16px; border: none; background-color: #4CAF50; color: white; border-radius: 4px; cursor: pointer;">
+                    {% if student %}Save Changes{% else %}Add Student{% endif %}
+                </button>
+                <a href="{% url 'student_list' %}" style="padding: 8px 16px; border: 1px solid #ccc; border-radius: 4px; text-decoration: none; color: #333;">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- Student List -->
+    {% if students %}
+    <div style="padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="margin: 0;">Student List</h2>
+            <a href="{% url 'add_student' %}" style="padding: 8px 16px; border: none; background-color: #2196F3; color: white; border-radius: 4px; text-decoration: none;">+ Add Student</a>
+        </div>
+        
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #f5f5f5; border-bottom: 2px solid #ddd;">
+                        <th style="padding: 12px 8px; text-align: left;">#</th>
+                        <th style="padding: 12px 8px; text-align: left;">Student ID</th>
+                        <th style="padding: 12px 8px; text-align: left;">Full Name</th>
+                        <th style="padding: 12px 8px; text-align: left;">Email</th>
+                        <th style="padding: 12px 8px; text-align: left;">Phone</th>
+                        <th style="padding: 12px 8px; text-align: left;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 12px 8px;">{{ forloop.counter }}</td>
+                        <td style="padding: 12px 8px;">{{ student.student_id }}</td>
+                        <td style="padding: 12px 8px;">{{ student.first_name }} {{ student.last_name }}</td>
+                        <td style="padding: 12px 8px;">{{ student.email }}</td>
+                        <td style="padding: 12px 8px;">{{ student.phone|default:"—" }}</td>
+                        <td style="padding: 12px 8px;">
+                            <a href="{% url 'edit_student' student.pk %}" style="padding: 4px 10px; border: 1px solid #2196F3; color: #2196F3; border-radius: 4px; text-decoration: none; font-size: 13px; margin-right: 5px;">Edit</a>
+                            <form action="{% url 'delete_student' student.pk %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" style="padding: 4px 10px; border: 1px solid #f44336; background: none; color: #f44336; border-radius: 4px; cursor: pointer; font-size: 13px;" onclick="return confirm('Delete this student?');">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div style="padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;">
+        <p style="color: #666; margin-bottom: 15px;">No students found.</p>
+        <a href="{% url 'add_student' %}" style="padding: 8px 16px; border: none; background-color: #2196F3; color: white; border-radius: 4px; text-decoration: none;">+ Add Student</a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,202 @@
+{% extends "accounts/base.html" %}
+
+{% block content %}
+<style>
+    .subjects-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        padding: 24px;
+    }
+    
+    .subjects-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .subjects-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+    
+    .total-units {
+        background: #e8f5e9;
+        color: #28a745;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    
+    .table-responsive {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .subjects-table {
+        margin-bottom: 0;
+    }
+    
+    .subjects-table thead {
+        background: #f8f9fa;
+    }
+    
+    .subjects-table thead th {
+        border: none;
+        padding: 14px 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #495057;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .subjects-table tbody td {
+        padding: 14px 12px;
+        vertical-align: middle;
+        border-color: #f0f0f0;
+    }
+    
+    .subject-code {
+        font-weight: 600;
+        color: #28a745;
+    }
+    
+    .subject-desc {
+        max-width: 200px;
+    }
+    
+    .badge-section {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .badge-confirmed {
+        background: #e8f5e9;
+        color: #28a745;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .time-slot {
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+    
+    .time-day {
+        font-weight: 600;
+        color: #6c757d;
+    }
+    
+    .room-info {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="subjects-container">
+        <div class="subjects-header">
+            <h2>My Subjects</h2>
+            <span class="total-units">Total: 24 Units</span>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table subjects-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Description</th>
+                        <th>Section</th>
+                        <th>Schedule</th>
+                        <th>Room</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="subject-code">ITELEC303</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Recommended Elective 3</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">TTH</span><br>11:30 AM - 01:00 PM</td>
+                        <td class="room-info">CL4<br>Main Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="subject-code">ITPS308</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Systems Administrator and Maintenance</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">MW</span><br>05:30 PM - 07:00 PM</td>
+                        <td class="room-info">CL3<br>Main Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="subject-code">ITPS310</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Information Assurance and Security 1</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">MW</span><br>02:30 PM - 04:00 PM</td>
+                        <td class="room-info">CL2<br>Main Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="subject-code">LIVIT</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Living in the IT Era</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">TTH</span><br>04:30 PM - 06:00 PM</td>
+                        <td class="room-info">A3<br>DFA Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="subject-code">ITPS309</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Web Systems and Technologies</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">MW</span><br>04:00 PM - 05:30 PM</td>
+                        <td class="room-info">CL4<br>Main Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="subject-code">ITCS306</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Application Development and Emerging Technologies</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">TTH</span><br>03:00 PM - 04:30 PM</td>
+                        <td class="room-info">CL1<br>Main Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="subject-code">PELEC304</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Professional Elective 4</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">TTH</span><br>01:30 PM - 03:00 PM</td>
+                        <td class="room-info">CL2<br>Main Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="subject-code">ITPS307</span><br><small class="text-muted">3 units</small></td>
+                        <td class="subject-desc">Advanced Database Systems</td>
+                        <td><span class="badge-section">BSIT - 3B</span></td>
+                        <td class="time-slot"><span class="time-day">MW</span><br>01:00 PM - 02:30 PM</td>
+                        <td class="room-info">CL1<br>Main Building</td>
+                        <td><span class="badge-confirmed">Confirmed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                ← Back to Dashboard
+            </a>
+            <span class="text-muted small">8 Subjects Enrolled</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

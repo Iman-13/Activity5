@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 40px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 20px;">
+        Edit Student - {{ student.first_name }} {{ student.last_name }}
+    </h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+            <button type="submit" style="padding: 8px 16px; border: none; background-color: #4CAF50; color: white; border-radius: 4px; cursor: pointer;">
+                Save Changes
+            </button>
+            <a href="{% url 'student_list' %}" style="padding: 8px 16px; border: 1px solid #ccc; border-radius: 4px; text-decoration: none; color: #333;">
+               Cancel
+            </a>
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

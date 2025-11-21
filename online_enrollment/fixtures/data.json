@@ -1,0 +1,276 @@
+[
+  {
+    "model": "online_enrollment.student",
+    "pk": 1,
+    "fields": {
+      "student_id": "STU1001",
+      "first_name": "Kien",
+      "last_name": "Carabido",
+      "phone": "09123456781",
+      "email": "kien.carabido@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.student",
+    "pk": 2,
+    "fields": {
+      "student_id": "STU1002",
+      "first_name": "Maria",
+      "last_name": "Santos",
+      "phone": "09123456782",
+      "email": "maria.santos@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.student",
+    "pk": 3,
+    "fields": {
+      "student_id": "STU1003",
+      "first_name": "John",
+      "last_name": "Dela Cruz",
+      "phone": "09123456783",
+      "email": "john.delacruz@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.student",
+    "pk": 4,
+    "fields": {
+      "student_id": "STU1004",
+      "first_name": "Angela",
+      "last_name": "Reyes",
+      "phone": "09123456784",
+      "email": "angela.reyes@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.student",
+    "pk": 5,
+    "fields": {
+      "student_id": "STU1005",
+      "first_name": "Mark",
+      "last_name": "Villanueva",
+      "phone": "09123456785",
+      "email": "mark.villanueva@example.com"
+    }
+  },
+
+  {
+    "model": "online_enrollment.instructor",
+    "pk": 1,
+    "fields": {
+      "instructor_id": "INS2001",
+      "name": "Dr. Ramon Cruz",
+      "department": "Computer Science",
+      "phone": "09223456781",
+      "email": "ramon.cruz@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.instructor",
+    "pk": 2,
+    "fields": {
+      "instructor_id": "INS2002",
+      "name": "Prof. Liza Ortega",
+      "department": "Mathematics",
+      "phone": "09223456782",
+      "email": "liza.ortega@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.instructor",
+    "pk": 3,
+    "fields": {
+      "instructor_id": "INS2003",
+      "name": "Engr. Carlo Mendoza",
+      "department": "Engineering",
+      "phone": "09223456783",
+      "email": "carlo.mendoza@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.instructor",
+    "pk": 4,
+    "fields": {
+      "instructor_id": "INS2004",
+      "name": "Prof. Sheila Torres",
+      "department": "Business",
+      "phone": "09223456784",
+      "email": "sheila.torres@example.com"
+    }
+  },
+  {
+    "model": "online_enrollment.instructor",
+    "pk": 5,
+    "fields": {
+      "instructor_id": "INS2005",
+      "name": "Dr. Victor Gomez",
+      "department": "Science",
+      "phone": "09223456785",
+      "email": "victor.gomez@example.com"
+    }
+  },
+
+  {
+    "model": "online_enrollment.course",
+    "pk": 1,
+    "fields": {
+      "course_id": "CS101",
+      "course_name": "Introduction to Programming",
+      "units": 3,
+      "description": "Learn the basics of programming using Python.",
+      "duration": "16 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.course",
+    "pk": 2,
+    "fields": {
+      "course_id": "CS102",
+      "course_name": "Data Structures",
+      "units": 4,
+      "description": "Study of data organization and algorithms.",
+      "duration": "16 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.course",
+    "pk": 3,
+    "fields": {
+      "course_id": "MATH101",
+      "course_name": "College Algebra",
+      "units": 3,
+      "description": "Fundamental concepts of algebra.",
+      "duration": "12 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.course",
+    "pk": 4,
+    "fields": {
+      "course_id": "ENG201",
+      "course_name": "Technical Writing",
+      "units": 2,
+      "description": "Learn technical and formal writing skills.",
+      "duration": "8 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.course",
+    "pk": 5,
+    "fields": {
+      "course_id": "BUS101",
+      "course_name": "Principles of Management",
+      "units": 3,
+      "description": "Introduction to business management.",
+      "duration": "10 weeks"
+    }
+  },
+
+  {
+    "model": "online_enrollment.subject",
+    "pk": 1,
+    "fields": {
+      "subject_id": "SUB301",
+      "subject_name": "Web Development",
+      "units": 3,
+      "schedule": "Mon/Wed 10:00-11:30 AM",
+      "duration": "16 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.subject",
+    "pk": 2,
+    "fields": {
+      "subject_id": "SUB302",
+      "subject_name": "Database Systems",
+      "units": 4,
+      "schedule": "Tue/Thu 1:00-3:00 PM",
+      "duration": "16 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.subject",
+    "pk": 3,
+    "fields": {
+      "subject_id": "SUB303",
+      "subject_name": "Physics 1",
+      "units": 3,
+      "schedule": "Mon/Wed 8:00-9:30 AM",
+      "duration": "12 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.subject",
+    "pk": 4,
+    "fields": {
+      "subject_id": "SUB304",
+      "subject_name": "Entrepreneurship",
+      "units": 2,
+      "schedule": "Fri 9:00-11:00 AM",
+      "duration": "8 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.subject",
+    "pk": 5,
+    "fields": {
+      "subject_id": "SUB305",
+      "subject_name": "Digital Arts",
+      "units": 2,
+      "schedule": "Tue/Thu 3:00-4:30 PM",
+      "duration": "10 weeks"
+    }
+  },
+
+  {
+    "model": "online_enrollment.enrollment",
+    "pk": 1,
+    "fields": {
+      "student": 1,
+      "course": 1,
+      "enrollment_date": "2025-01-10",
+      "duration": "16 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.enrollment",
+    "pk": 2,
+    "fields": {
+      "student": 2,
+      "course": 2,
+      "enrollment_date": "2025-01-11",
+      "duration": "16 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.enrollment",
+    "pk": 3,
+    "fields": {
+      "student": 3,
+      "course": 3,
+      "enrollment_date": "2025-01-12",
+      "duration": "12 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.enrollment",
+    "pk": 4,
+    "fields": {
+      "student": 4,
+      "course": 4,
+      "enrollment_date": "2025-01-13",
+      "duration": "8 weeks"
+    }
+  },
+  {
+    "model": "online_enrollment.enrollment",
+    "pk": 5,
+    "fields": {
+      "student": 5,
+      "course": 5,
+      "enrollment_date": "2025-01-14",
+      "duration": "10 weeks"
+    }
+  }
+]

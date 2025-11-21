@@ -1,0 +1,66 @@
+{% extends "accounts/dashboard.html" %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Students</h2>
+    <a href="?add=1" class="btn btn-primary">Add Student</a>
+</div>
+
+<!-- ADD / EDIT FORM -->
+{% if form %}
+<div class="card shadow-sm p-3 mb-4" style="max-width: 500px;">
+    <h4 class="text-center mb-3">
+        {% if student %}Edit Student - {{ student.first_name }} {{ student.last_name }}
+        {% else %}Add Student{% endif %}
+    </h4>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex justify-content-between mt-3">
+            <button type="submit" class="btn btn-success">
+                {% if student %}Save Changes{% else %}Add Student{% endif %}
+            </button>
+            <a href="{% url 'student_tab' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<!-- STUDENT LIST -->
+{% if students %}
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ student.student_id }}</td>
+                    <td>{{ student.first_name }} {{ student.last_name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.phone }}</td>
+                    <td>
+                        <a href="?edit={{ student.pk }}" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                        <a href="?delete={{ student.pk }}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary mb-3"> &larr; Back to Dashboard</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info mt-3">No students found.</div>
+{% endif %}
+{% endblock %}
